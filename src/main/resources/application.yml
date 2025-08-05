@@ -1,2 +1,58 @@
-greeting:
-  message: "hello"
+#--------------------------------------------------
+# QUARKUS CORE CONFIGURATION
+#--------------------------------------------------
+quarkus:
+  application:
+    name: quarkus-template
+    version: 1.0.0
+
+  #--------------------------------------------------
+  # DATASOURCE (PostgreSQL)
+  #--------------------------------------------------
+  datasource:
+    db-kind: postgresql
+    username: jaiki
+    password: test
+    jdbc:
+      url: jdbc:postgresql://localhost:5432/quarkus_dev
+    devservices:
+      enabled: false
+
+  #--------------------------------------------------
+  # HIBERNATE ORM + PANACHE
+  #--------------------------------------------------
+  hibernate-orm:
+    database:
+      generation: none
+    log:
+      sql: true
+      format-sql: true
+    default-sequence-allocation-size: 1
+
+  #--------------------------------------------------
+  # FLYWAY DATABASE MIGRATIONS
+  #--------------------------------------------------
+  flyway:
+    # Esegui le migrazioni all'avvio dell'applicazione
+    migrate-at-start: true
+    # Posizione degli script di migrazione
+    locations: db/migration
+
+  #--------------------------------------------------
+  # SMALLRYE JWT (JSON Web Token)
+  #--------------------------------------------------
+smallrye:
+  jwt:
+    sign:
+      key:
+        location: /privatekey.pem
+
+#--------------------------------------------------
+# MICROPROFILE JWT CONFIGURATION (per la verifica)
+#--------------------------------------------------
+mp:
+  jwt:
+    verify:
+      publickey:
+        location: /META-INF/resources/publickey.pem
+      issuer: "https://jaiki.it/issuer" # <-- Un valore univoco per la tua app

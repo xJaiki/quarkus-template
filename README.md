@@ -1,98 +1,93 @@
-# quarkus-template
+# Jaiki Quarkus Template
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+A modern, minimal Quarkus starter template for building robust Java backends quickly.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+## Features
 
-## Running the application in dev mode
+- ⚡️ **Quxarkus** - Supersonic, Subatomic Java framework
+- 🗄️ **JPA & Hibernate** - ORM for database access
+- 🔒 **JWT Authentication** - Secure endpoints
+- 🧩 **Modular Structure** - Clean package organization
+- 🧪 **JUnit 5** - Unit and integration testing
+- 🗃️ **Flyway** - Database migration management
+- 🔍 **Liveness/Health Checks** - Built-in endpoints
+- 📦 **Maven Wrapper** - Consistent builds
 
-You can run your application in dev mode that enables live coding using:
+## Getting Started
 
-```shell script
-./mvnw quarkus:dev
+### Prerequisites
+
+- Java 21 or higher
+- Maven 3.8+
+
+### Installation
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/xjaiki/quarkus-template.git my-quarkus-app
+   cd my-quarkus-app
+   ```
+
+2. Configure your environment:
+   - Edit `src/main/resources/application.yml` for DB, ports, and other settings
+   - (Optional) Update SQL migrations in `src/main/resources/db/migration/`
+
+3. Start the development server:
+   ```bash
+   ./mvnw quarkus:dev
+   # or
+   mvn quarkus:dev
+   ```
+
+4. Open your browser and navigate to `http://localhost:8080`
+
+## Project Structure
+
+```
+jaiki-quarkus-template/
+├── mvnw                 # Maven wrapper script
+├── pom.xml              # Maven project descriptor
+├── src/
+│   ├── main/
+│   │   ├── java/        # Java source code
+│   │   │   └── it/jaiki/
+│   │   │       ├── config/
+│   │   │       ├── data/           # DTOs
+│   │   │       ├── exception/      # Custom exceptions
+│   │   │       ├── model/          # Entities
+│   │   │       ├── repository/     # Data access
+│   │   │       ├── resource/       # REST endpoints
+│   │   │       └── service/        # Business logic
+│   │   ├── resources/
+│   │   │   ├── application.yml     # Main config
+│   │   │   ├── import.sql          # Initial data
+│   │   │   ├── privatekey.pem      # JWT private key
+│   │   │   ├── META-INF/resources/publickey.pem # JWT public key
+│   │   │   └── db/migration/       # Flyway migrations
+│   └── test/
+│       └── java/it/jaiki/          # Test classes
+└── README.md
 ```
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+## Available Scripts
 
-## Packaging and running the application
+- `./mvnw quarkus:dev` - Start development server
+- `./mvnw package` - Build the application
+- `./mvnw test` - Run tests
 
-The application can be packaged using:
+## Customization
 
-```shell script
-./mvnw package
-```
+### Database
+- Configure connection in `application.yml`
+- Add/modify migration files in `src/main/resources/db/migration/`
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+### Security
+- JWT keys in `src/main/resources/privatekey.pem` and `META-INF/resources/publickey.pem`
+- Secure endpoints in `resource/` package
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+## Acknowledgments
 
-If you want to build an _über-jar_, execute the following command:
-
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
-
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
-
-## Creating a native executable
-
-You can create a native executable using:
-
-```shell script
-./mvnw package -Dnative
-```
-
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/quarkus-template-1.0.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- Flyway ([guide](https://quarkus.io/guides/flyway)): Handle your database schema migrations
-- Hibernate Validator ([guide](https://quarkus.io/guides/validation)): Validate object properties (field, getter) and method parameters for your beans (REST, CDI, Jakarta Persistence)
-- SmallRye OpenAPI ([guide](https://quarkus.io/guides/openapi-swaggerui)): Document your REST APIs with OpenAPI - comes with Swagger UI
-- REST Jackson ([guide](https://quarkus.io/guides/rest#json-serialisation)): Jackson serialization support for Quarkus REST. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it
-- Elytron Security JDBC ([guide](https://quarkus.io/guides/security-jdbc)): Secure your applications with username/password stored in a database
-- YAML Configuration ([guide](https://quarkus.io/guides/config-yaml)): Use YAML to configure your Quarkus application
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplify your persistence code for Hibernate ORM via the active record or the repository pattern
-- SmallRye JWT ([guide](https://quarkus.io/guides/security-jwt)): Secure your applications with JSON Web Token
-- SmallRye Health ([guide](https://quarkus.io/guides/smallrye-health)): Monitor service health
-- JDBC Driver - PostgreSQL ([guide](https://quarkus.io/guides/datasource)): Connect to the PostgreSQL database via JDBC
-
-## Provided Code
-
-### YAML Config
-
-Configure your application with YAML
-
-[Related guide section...](https://quarkus.io/guides/config-reference#configuration-examples)
-
-The Quarkus application configuration is located in `src/main/resources/application.yml`.
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
-
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
-
-### SmallRye Health
-
-Monitor your application's health using SmallRye Health
-
-[Related guide section...](https://quarkus.io/guides/smallrye-health)
+- [Quarkus](https://quarkus.io/)
+- [Hibernate](https://hibernate.org/)
+- [Flyway](https://flywaydb.org/)
+- [JUnit 5](https://junit.org/junit5/)

@@ -1,0 +1,42 @@
+# ===================================================================
+# PROFILO DI PRODUZIONE ('prod')
+#
+# Questo file sovrascrive le impostazioni di default di application.yml
+# quando l'applicazione viene eseguita con il profilo 'prod'.
+# ===================================================================
+quarkus:
+  # In produzione, vogliamo log meno verbosi per ottimizzare le performance
+  log:
+    level: INFO # Livello di log di base per la produzione
+    category:
+      "org.hibernate":
+        level: WARN # Non loggare ogni query SQL in produzione, solo gli avvisi e gli errori
+
+  # ===================================================================
+  # DATASOURCE (PostgreSQL per Produzione)
+  # ===================================================================
+  datasource:
+    # In produzione, le credenziali DEVONO essere fornite tramite variabili d'ambiente o secret.
+    # Non forniamo valori di default per forzare un'impostazione sicura.
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    jdbc:
+      # L'URL del database di produzione, anch'esso fornito tramite variabile d'ambiente.
+      url: ${DB_JDBC_URL}
+
+  # ===================================================================
+  # HIBERNATE ORM
+  # ===================================================================
+  hibernate-orm:
+    # Disabilita il logging delle query SQL in produzione per motivi di performance e sicurezza
+    log:
+      sql: false
+      format-sql: false
+
+  # ===================================================================
+  # HTTP & SWAGGER-UI
+  # ===================================================================
+  # È una buona pratica disabilitare la UI di Swagger in produzione per non esporre
+  # la documentazione dettagliata delle API pubblicamente.
+  swagger-ui:
+    always-include: false

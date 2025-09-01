@@ -1,58 +1,74 @@
-#--------------------------------------------------
+# ===================================================================
 # QUARKUS CORE CONFIGURATION
-#--------------------------------------------------
+# ===================================================================
 quarkus:
   application:
     name: quarkus-template
     version: 1.0.0
+  # Imposta il log di default a un livello informativo per lo sviluppo
+  log:
+    level: INFO
+    category:
+      "io.quarkus":
+        level: INFO
+      "org.hibernate":
+        level: DEBUG # Livello più specifico per Hibernate
 
-  #--------------------------------------------------
-  # DATASOURCE (PostgreSQL)
-  #--------------------------------------------------
+  # ===================================================================
+  # DATASOURCE (PostgreSQL per Sviluppo)
+  # ===================================================================
   datasource:
     db-kind: postgresql
-    username: jaiki
-    password: test
+    # Utilizzo di variabili d'ambiente per le credenziali con valori di default comodi per lo sviluppo locale
+    username: ${DB_USER:jaiki}
+    password: ${DB_PASSWORD:test}
     jdbc:
-      url: jdbc:postgresql://localhost:5432/quarkus_dev
+      url: ${DB_JDBC_URL}
+    # Disabilita i Dev Services perché ci aspettiamo un DB gestito esternamente (es. Docker)
     devservices:
       enabled: false
 
-  #--------------------------------------------------
+  # ===================================================================
   # HIBERNATE ORM + PANACHE
-  #--------------------------------------------------
+  # ===================================================================
   hibernate-orm:
-    database:
-      generation: none
+    # La gestione dello schema è delegata a Flyway, Hibernate non deve interferire
+    jakarta-persistence:
+      schema-management:
+        strategy: none
+
+    # Log delle query SQL per un facile debug durante lo sviluppo
     log:
       sql: true
       format-sql: true
-    default-sequence-allocation-size: 1
 
-  #--------------------------------------------------
+  # ===================================================================
   # FLYWAY DATABASE MIGRATIONS
-  #--------------------------------------------------
+  # ===================================================================
   flyway:
-    # Esegui le migrazioni all'avvio dell'applicazione
+    # Esegue automaticamente le migrazioni all'avvio dell'applicazione
     migrate-at-start: true
-    # Posizione degli script di migrazione
+    # Posizione standard degli script di migrazione
     locations: db/migration
 
-  #--------------------------------------------------
-  # SMALLRYE JWT (JSON Web Token)
-  #--------------------------------------------------
+# ===================================================================
+# SMALLRYE JWT (per la firma dei token)
+# ===================================================================
 smallrye:
   jwt:
     sign:
       key:
+        # Posizione della chiave privata per firmare i token generati
         location: /privatekey.pem
 
-#--------------------------------------------------
-# MICROPROFILE JWT CONFIGURATION (per la verifica)
-#--------------------------------------------------
+# ===================================================================
+# MICROPROFILE JWT (per la verifica dei token)
+# ===================================================================
 mp:
   jwt:
     verify:
       publickey:
+        # Posizione della chiave pubblica per verificare i token in arrivo
         location: /META-INF/resources/publickey.pem
-      issuer: "https://jaiki.it/issuer" # <-- Un valore univoco per la tua app
+      # L'emittente del token, un valore univoco per la tua applicazione
+      issuer: "https://jaiki.it/issuer"
